@@ -25,39 +25,8 @@ export default function About() {
       <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-emerald-50/15 rounded-full blur-3xl" />
 
       <div className="container max-w-6xl mx-auto px-4 md:px-8 relative z-10">
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left side - Image */}
-          <div
-            className={`hidden md:block transform transition-all duration-1000 ${
-              isVisible ? "translate-x-0 opacity-100" : "-translate-x-10 opacity-0"
-            }`}
-          >
-            <div className="relative">
-              <div className="absolute -inset-6 bg-gradient-to-br from-emerald-200/20 to-emerald-100/10 rounded-2xl blur-2xl" />
-
-              <div className="relative bg-white border-2 border-emerald-200 rounded-2xl overflow-hidden p-1 shadow-lg">
-                <div
-                  className="w-full aspect-square rounded-xl bg-gradient-to-br from-emerald-100/50 to-emerald-50/30 flex items-center justify-center"
-                  style={{
-                    backgroundImage: "url('/images/about-accent.jpg')",
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                  }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent rounded-xl" />
-                </div>
-              </div>
-
-              <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-white border-2 border-emerald-200 rounded-2xl backdrop-blur-md p-4 shadow-lg">
-                <div className="text-center space-y-2">
-                  <div className="text-2xl font-bold text-emerald-600">1+</div>
-                  <div className="text-xs text-slate-600">Years of<br />Professional<br />Experience</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right side - Content */}
+        <div className="grid md:grid-cols-1 gap-12 lg:gap-16 items-center">
+          {/* Content */}
           <div
             className={`space-y-6 transform transition-all duration-1000 delay-300 ${
               isVisible ? "translate-x-0 opacity-100" : "translate-x-10 opacity-0"
