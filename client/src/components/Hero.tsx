@@ -1,10 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Code2, Zap, Shield } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useNotification } from "@/contexts/NotificationContext";
 
 export default function Hero() {
   const [isVisible, setIsVisible] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const { addNotification } = useNotification();
 
   useEffect(() => {
     setIsVisible(true);
@@ -88,16 +90,22 @@ export default function Hero() {
             {/* CTA Buttons with animation */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4 animate-slide-left" style={{ animationDelay: "0.4s" }}>
               <Button
-                onClick={() => scrollToSection("experience")}
-                size="lg"
-                className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-bold shadow-xl hover:shadow-2xl hover:shadow-emerald-500/40 transition-all group hover:scale-105 active:scale-95"
-              >
-                View My Work
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
+              onClick={() => {
+                addNotification("Scrolling to your work...", "info", 1500);
+                scrollToSection("experience");
+              }}
+              size="lg"
+              className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-bold shadow-xl hover:shadow-2xl hover:shadow-emerald-500/40 transition-all group hover:scale-105 active:scale-95"
+            >
+              View My Work
+              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
 
               <Button
-                onClick={() => scrollToSection("contact")}
+                onClick={() => {
+                  addNotification("Scrolling to contact section...", "info", 1500);
+                  scrollToSection("contact");
+                }}
                 size="lg"
                 variant="outline"
                 className="border-2 border-emerald-300 hover:bg-emerald-50 text-slate-900 font-bold hover:scale-105 active:scale-95 transition-all"

@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Mail, Phone, MapPin, Github, Linkedin, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useNotification } from "@/contexts/NotificationContext";
 
 export default function Contact() {
   const [isVisible, setIsVisible] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const { addNotification } = useNotification();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -128,7 +130,10 @@ export default function Contact() {
               size="lg"
               className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all group"
               onClick={() => {
-                window.location.href = "mailto:wahidali3150@gmail.com";
+                addNotification("Opening your email client...", "info", 2000);
+                setTimeout(() => {
+                  window.location.href = "mailto:wahidali3150@gmail.com";
+                }, 500);
               }}
             >
               <Send className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform" />
@@ -147,6 +152,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative"
+                  onClick={() => addNotification(`Opening ${link.label}...`, "info", 2000)}
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-emerald-100/30 to-emerald-50/20 rounded-lg blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
@@ -185,7 +191,10 @@ export default function Contact() {
             size="lg"
             className="bg-white hover:bg-slate-100 text-emerald-700 font-semibold"
             onClick={() => {
-              window.location.href = "mailto:wahidali3150@gmail.com";
+              addNotification("Opening your email client...", "info", 2000);
+              setTimeout(() => {
+                window.location.href = "mailto:wahidali3150@gmail.com";
+              }, 500);
             }}
           >
             Start a Conversation
