@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Briefcase, MapPin, Calendar } from "lucide-react";
+import { Briefcase, MapPin, Calendar, ArrowUpRight, Trophy } from "lucide-react";
 
 const experiences = [
   {
@@ -7,26 +7,32 @@ const experiences = [
     position: "Backend Developer (Junior)",
     period: "Jan 2025 – Present",
     location: "Peshawar, Pakistan",
+    type: "Full-time",
     highlights: [
-      "Developed and maintained over 100+ RESTful APIs using Node.js and Express",
-      "Implemented JWT-based authentication and Role-Based Access Control (RBAC)",
-      "Followed MVC architecture to improve code maintainability and scalability",
-      "Designed MongoDB schemas and optimized queries using indexes and aggregation pipelines",
-      "Worked closely with frontend teams to deliver production-ready MERN applications",
+      "Developed and maintained 100+ RESTful APIs using Node.js and Express, serving multiple client projects",
+      "Implemented JWT-based authentication and Role-Based Access Control (RBAC) for secure API access",
+      "Followed MVC architecture to improve code maintainability, scalability, and team collaboration",
+      "Designed MongoDB schemas and optimized queries using indexes and aggregation pipelines, improving performance",
+      "Worked closely with frontend teams to deliver production-ready MERN applications with seamless integration",
+      "Reduced API response times by 30% through strategic query optimization and database indexing",
     ],
+    achievements: ["100+ APIs Built", "30% Performance Gain", "Secure Auth Systems"],
   },
   {
     company: "WQsoftwares",
     position: "Backend Developer",
     period: "Oct 2024 – Jan 2025",
     location: "Peshawar, Pakistan",
+    type: "Full-time",
     highlights: [
-      "Developed 50+ RESTful APIs for multiple client projects",
-      "Implemented secure authentication systems using JWT",
-      "Designed MongoDB data models and optimized API performance",
-      "Reduced response times by 30% through query optimization",
-      "Improved overall application security and reliability",
+      "Developed 50+ RESTful APIs for multiple client projects using Node.js and Express",
+      "Implemented secure authentication systems using JWT tokens and password hashing",
+      "Designed MongoDB data models and optimized API performance through efficient queries",
+      "Reduced response times by 30% through query optimization and caching strategies",
+      "Improved overall application security and reliability through best practices implementation",
+      "Collaborated with team members to deliver high-quality, production-ready backend systems",
     ],
+    achievements: ["50+ APIs Delivered", "Secure Systems", "Performance Optimized"],
   },
 ];
 
@@ -50,28 +56,34 @@ export default function Experience() {
   }, []);
 
   return (
-    <section id="experience-section" className="py-20 md:py-32 bg-white relative overflow-hidden">
+    <section id="experience-section" className="py-20 md:py-32 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
       <div className="absolute top-20 right-0 w-96 h-96 bg-emerald-100/20 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-emerald-50/15 rounded-full blur-3xl" />
 
       <div className="container max-w-4xl mx-auto px-4 md:px-8 relative z-10">
+        {/* Section header */}
         <div
           className={`mb-16 transform transition-all duration-1000 ${
             isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
           }`}
         >
-          <div className="inline-block px-3 py-1 bg-emerald-100 border border-emerald-300 rounded-lg mb-4">
-            <span className="text-emerald-700 text-xs font-semibold uppercase tracking-wider">Experience</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-100 border border-emerald-300 rounded-full mb-4">
+            <span className="w-2 h-2 bg-emerald-600 rounded-full animate-pulse" />
+            <span className="text-emerald-700 text-sm font-semibold">PROFESSIONAL JOURNEY</span>
           </div>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Professional Journey</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Work Experience</h2>
 
           <p className="text-slate-600 max-w-2xl">
-            Building production-ready applications and leading backend development initiatives
+            Building production-ready applications and leading backend development initiatives at innovative tech companies
           </p>
         </div>
 
-        <div className="space-y-6">
+        {/* Experience timeline */}
+        <div className="space-y-6 relative">
+          {/* Timeline line */}
+          <div className="absolute left-8 top-0 bottom-0 w-1 bg-gradient-to-b from-emerald-500 to-emerald-300 hidden md:block" />
+
           {experiences.map((exp, index) => (
             <div
               key={index}
@@ -80,21 +92,25 @@ export default function Experience() {
               }`}
               style={{ transitionDelay: `${index * 200}ms` }}
             >
-              <div className="group relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-emerald-100/30 to-emerald-50/20 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="group relative md:pl-32">
+                {/* Timeline dot */}
+                <div className="absolute left-0 top-6 w-16 h-16 hidden md:flex items-center justify-center">
+                  <div className="absolute inset-0 bg-emerald-100 rounded-full group-hover:bg-emerald-200 transition-colors" />
+                  <Briefcase className="w-7 h-7 text-emerald-700 relative z-10" />
+                </div>
 
-                <div className="relative bg-white border-2 border-emerald-200 group-hover:border-emerald-400 rounded-xl p-6 md:p-8 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-100">
+                {/* Card */}
+                <div className="bg-white border-2 border-slate-200 group-hover:border-emerald-400 rounded-2xl p-6 md:p-8 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-100/50">
+                  {/* Header */}
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
                     <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 bg-emerald-100 rounded-lg group-hover:bg-emerald-200 transition-colors">
-                          <Briefcase className="w-5 h-5 text-emerald-700" />
-                        </div>
-                        <div>
-                          <h3 className="text-xl font-bold text-slate-900">{exp.position}</h3>
-                          <p className="text-sm text-emerald-700 font-semibold">{exp.company}</p>
-                        </div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <h3 className="text-2xl font-bold text-slate-900">{exp.position}</h3>
+                        <span className="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full">
+                          {exp.type}
+                        </span>
                       </div>
+                      <p className="text-lg text-emerald-700 font-semibold">{exp.company}</p>
                     </div>
 
                     <div className="flex flex-col gap-2 text-sm text-slate-600">
@@ -109,10 +125,24 @@ export default function Experience() {
                     </div>
                   </div>
 
-                  <div className="space-y-3 mt-6 pt-6 border-t border-emerald-200">
+                  {/* Achievements badges */}
+                  <div className="flex flex-wrap gap-2 mb-6 pb-6 border-b border-slate-200">
+                    {exp.achievements.map((achievement, aIndex) => (
+                      <div
+                        key={aIndex}
+                        className="flex items-center gap-1 px-3 py-1 bg-emerald-50 border border-emerald-200 rounded-lg text-xs font-semibold text-emerald-700"
+                      >
+                        <Trophy className="w-3 h-3" />
+                        {achievement}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Highlights */}
+                  <div className="space-y-3">
                     {exp.highlights.map((highlight, hIndex) => (
                       <div key={hIndex} className="flex gap-3 text-sm text-slate-600 group/item">
-                        <div className="w-2 h-2 rounded-full bg-emerald-600 mt-2 flex-shrink-0 group-hover/item:scale-150 transition-transform" />
+                        <ArrowUpRight className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5 group-hover/item:translate-x-1 group-hover/item:-translate-y-1 transition-transform" />
                         <span className="group-hover/item:text-slate-900 transition-colors">{highlight}</span>
                       </div>
                     ))}
@@ -121,6 +151,23 @@ export default function Experience() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* CTA */}
+        <div
+          className={`mt-16 p-8 bg-gradient-to-r from-emerald-50 to-blue-50 border-2 border-emerald-200 rounded-2xl text-center transform transition-all duration-1000 delay-500 ${
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+          }`}
+        >
+          <p className="text-slate-600 mb-4">
+            Looking for a dedicated backend developer to join your team?
+          </p>
+          <a
+            href="mailto:wahidali3150@gmail.com"
+            className="inline-block px-6 py-3 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-semibold rounded-lg transition-all hover:shadow-lg"
+          >
+            Let's Work Together
+          </a>
         </div>
       </div>
     </section>
