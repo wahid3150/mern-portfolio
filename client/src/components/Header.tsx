@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Header() {
@@ -31,8 +31,10 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? "bg-white/95 backdrop-blur-md border-b border-emerald-200/50 shadow-sm" : "bg-transparent"
+      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
+        isScrolled
+          ? "bg-white/80 backdrop-blur-xl border-b border-slate-200/50 shadow-lg"
+          : "bg-gradient-to-b from-white/50 to-transparent"
       }`}
     >
       <div className="container max-w-6xl mx-auto px-4 md:px-8">
@@ -40,14 +42,18 @@ export default function Header() {
           {/* Logo */}
           <button
             onClick={() => scrollToSection("#")}
-            className="flex items-center gap-2 group"
+            className="flex items-center gap-3 group"
           >
-            <div className="w-8 h-8 bg-gradient-to-br from-emerald-600 to-emerald-500 rounded-lg flex items-center justify-center">
+            <div className="relative w-10 h-10 bg-gradient-to-br from-emerald-600 to-emerald-500 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-emerald-500/50 transition-all duration-300 group-hover:scale-110">
               <span className="text-white font-bold text-sm">WA</span>
+              <div className="absolute inset-0 rounded-xl bg-emerald-400/20 animate-pulse" />
             </div>
-            <span className="hidden sm:inline font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
-              Wahid Ali
-            </span>
+            <div className="hidden sm:block">
+              <div className="font-bold text-slate-900 text-lg group-hover:text-emerald-700 transition-colors">
+                Wahid Ali
+              </div>
+              <div className="text-xs text-emerald-600 font-semibold">MERN Developer</div>
+            </div>
           </button>
 
           {/* Desktop Navigation */}
@@ -56,9 +62,10 @@ export default function Header() {
               <button
                 key={item.label}
                 onClick={() => scrollToSection(item.href)}
-                className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-all duration-200"
+                className="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/80 rounded-lg transition-all duration-200 relative group"
               >
                 {item.label}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-emerald-600 to-emerald-500 group-hover:w-full transition-all duration-300" />
               </button>
             ))}
           </nav>
@@ -67,10 +74,10 @@ export default function Header() {
           <div className="hidden md:flex items-center gap-4">
             <Button
               size="sm"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
+              className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-semibold shadow-lg hover:shadow-emerald-500/50 transition-all duration-300"
               onClick={() => (window.location.href = "mailto:wahidali3150@gmail.com")}
             >
-              Get in Touch
+              Let's Talk
             </Button>
           </div>
 
@@ -90,17 +97,17 @@ export default function Header() {
               <button
                 key={item.label}
                 onClick={() => scrollToSection(item.href)}
-                className="block w-full text-left px-4 py-2 text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-all duration-200"
+                className="block w-full text-left px-4 py-3 text-sm font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-all duration-200"
               >
                 {item.label}
               </button>
             ))}
             <Button
               size="sm"
-              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold mt-4"
+              className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-semibold mt-4"
               onClick={() => (window.location.href = "mailto:wahidali3150@gmail.com")}
             >
-              Get in Touch
+              Let's Talk
             </Button>
           </nav>
         )}
