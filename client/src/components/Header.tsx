@@ -32,7 +32,7 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/80 backdrop-blur-md border-b border-border/50" : "bg-transparent"
+        isScrolled ? "bg-white/95 backdrop-blur-md border-b border-emerald-200/50 shadow-sm" : "bg-transparent"
       }`}
     >
       <div className="container max-w-6xl mx-auto px-4 md:px-8">
@@ -42,10 +42,10 @@ export default function Header() {
             onClick={() => scrollToSection("#")}
             className="flex items-center gap-2 group"
           >
-            <div className="w-8 h-8 bg-gradient-to-br from-accent to-accent/60 rounded-lg flex items-center justify-center">
-              <span className="text-accent-foreground font-bold text-sm">WA</span>
+            <div className="w-8 h-8 bg-gradient-to-br from-emerald-600 to-emerald-500 rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-sm">WA</span>
             </div>
-            <span className="hidden sm:inline font-bold text-foreground group-hover:text-accent transition-colors">
+            <span className="hidden sm:inline font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
               Wahid Ali
             </span>
           </button>
@@ -56,7 +56,7 @@ export default function Header() {
               <button
                 key={item.label}
                 onClick={() => scrollToSection(item.href)}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-accent hover:bg-accent/10 rounded-lg transition-all duration-200"
+                className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-all duration-200"
               >
                 {item.label}
               </button>
@@ -67,7 +67,7 @@ export default function Header() {
           <div className="hidden md:flex items-center gap-4">
             <Button
               size="sm"
-              className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
               onClick={() => (window.location.href = "mailto:wahidali3150@gmail.com")}
             >
               Get in Touch
@@ -77,7 +77,7 @@ export default function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 hover:bg-accent/10 rounded-lg transition-colors"
+            className="md:hidden p-2 hover:bg-emerald-50 rounded-lg transition-colors"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -90,14 +90,14 @@ export default function Header() {
               <button
                 key={item.label}
                 onClick={() => scrollToSection(item.href)}
-                className="block w-full text-left px-4 py-2 text-sm font-medium text-muted-foreground hover:text-accent hover:bg-accent/10 rounded-lg transition-all duration-200"
+                className="block w-full text-left px-4 py-2 text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-all duration-200"
               >
                 {item.label}
               </button>
             ))}
             <Button
               size="sm"
-              className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold mt-4"
+              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold mt-4"
               onClick={() => (window.location.href = "mailto:wahidali3150@gmail.com")}
             >
               Get in Touch

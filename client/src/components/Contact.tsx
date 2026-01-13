@@ -56,9 +56,9 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact-section" className="py-20 md:py-32 bg-background relative overflow-hidden">
-      <div className="absolute top-20 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-accent/3 rounded-full blur-3xl" />
+    <section id="contact-section" className="py-20 md:py-32 bg-white relative overflow-hidden">
+      <div className="absolute top-20 right-0 w-96 h-96 bg-emerald-100/20 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-emerald-50/15 rounded-full blur-3xl" />
 
       <div className="container max-w-4xl mx-auto px-4 md:px-8 relative z-10">
         <div
@@ -66,13 +66,13 @@ export default function Contact() {
             isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
           }`}
         >
-          <div className="inline-block px-3 py-1 bg-accent/10 border border-accent/30 rounded-lg mb-4">
-            <span className="text-accent text-xs font-semibold uppercase tracking-wider">Get in Touch</span>
+          <div className="inline-block px-3 py-1 bg-emerald-100 border border-emerald-300 rounded-lg mb-4">
+            <span className="text-emerald-700 text-xs font-semibold uppercase tracking-wider">Get in Touch</span>
           </div>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Let's Build Something Great</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Let's Build Something Great</h2>
 
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-slate-600 max-w-2xl mx-auto">
             Ready to discuss your next project? I'm always open to new opportunities and collaborations.
           </p>
         </div>
@@ -90,18 +90,18 @@ export default function Contact() {
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
                 <div className="group relative h-full">
-                  <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-accent/5 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-emerald-100/30 to-emerald-50/20 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                   <a
                     href={info.href}
-                    className="relative bg-card/50 backdrop-blur-md border border-border/50 group-hover:border-accent/30 rounded-xl p-6 h-full transition-all duration-300 hover:shadow-lg hover:shadow-accent/10 flex flex-col items-center text-center block"
+                    className="relative bg-white border-2 border-emerald-200 group-hover:border-emerald-400 rounded-xl p-6 h-full transition-all duration-300 hover:shadow-lg hover:shadow-emerald-100 flex flex-col items-center text-center block"
                   >
-                    <div className="p-3 bg-accent/10 rounded-lg mb-4 group-hover:bg-accent/20 transition-colors">
-                      <Icon className="w-6 h-6 text-accent" />
+                    <div className="p-3 bg-emerald-100 rounded-lg mb-4 group-hover:bg-emerald-200 transition-colors">
+                      <Icon className="w-6 h-6 text-emerald-700" />
                     </div>
 
-                    <h3 className="text-sm font-semibold text-muted-foreground mb-2">{info.label}</h3>
-                    <p className="text-foreground font-semibold group-hover:text-accent transition-colors">{info.value}</p>
+                    <h3 className="text-sm font-semibold text-slate-600 mb-2">{info.label}</h3>
+                    <p className="text-slate-900 font-semibold group-hover:text-emerald-700 transition-colors">{info.value}</p>
                   </a>
                 </div>
               </div>
@@ -125,12 +125,12 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="group relative"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-accent/5 rounded-lg blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-br from-emerald-100/30 to-emerald-50/20 rounded-lg blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                 <Button
                   variant="outline"
                   size="lg"
-                  className="relative border-accent/30 hover:bg-accent/10 text-foreground group-hover:border-accent/60 transition-all"
+                  className="relative border-emerald-300 hover:bg-emerald-50 text-slate-900 group-hover:border-emerald-600 transition-all"
                 >
                   <Icon className="w-5 h-5 mr-2" />
                   {link.label}
@@ -142,17 +142,17 @@ export default function Contact() {
 
         {/* CTA Section */}
         <div
-          className={`mt-16 pt-16 border-t border-border/50 text-center transform transition-all duration-1000 delay-500 ${
+          className={`mt-16 pt-16 border-t border-emerald-200 text-center transform transition-all duration-1000 delay-500 ${
             isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
           }`}
         >
-          <p className="text-muted-foreground mb-6">
+          <p className="text-slate-600 mb-6">
             Whether you need a new backend system, API optimization, or a complete MERN stack application, I'm here to help.
           </p>
 
           <Button
             size="lg"
-            className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
             onClick={() => {
               window.location.href = "mailto:wahidali3150@gmail.com";
             }}
