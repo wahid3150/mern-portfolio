@@ -1,0 +1,94 @@
+import { useEffect, useState } from "react";
+import { BookOpen, Calendar } from "lucide-react";
+
+const education = [
+  {
+    degree: "Bachelor of Computer Science (BS)",
+    institution: "Abdul Wali Khan University Mardan",
+    period: "2020 – 2024",
+    details: "Comprehensive computer science education with focus on software development and system design",
+  },
+];
+
+export default function Education() {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    const element = document.getElementById("education-section");
+    if (element) observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section id="education-section" className="py-20 md:py-32 bg-card/30 relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-accent/3 rounded-full blur-3xl" />
+
+      <div className="container max-w-4xl mx-auto px-4 md:px-8 relative z-10">
+        <div
+          className={`text-center mb-16 transform transition-all duration-1000 ${
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+          }`}
+        >
+          <div className="inline-block px-3 py-1 bg-accent/10 border border-accent/30 rounded-lg mb-4">
+            <span className="text-accent text-xs font-semibold uppercase tracking-wider">Education</span>
+          </div>
+
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Academic Background</h2>
+
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Formal education combined with practical professional experience
+          </p>
+        </div>
+
+        <div className="space-y-6">
+          {education.map((edu, index) => (
+            <div
+              key={index}
+              className={`transform transition-all duration-700 ${
+                isVisible ? "translate-x-0 opacity-100" : "-translate-x-10 opacity-0"
+              }`}
+            >
+              <div className="group relative">
+                <div className="absolute inset-0 bg-gradient-to-r from-accent/20 to-accent/5 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                <div className="relative bg-card/50 backdrop-blur-md border border-border/50 group-hover:border-accent/30 rounded-xl p-6 md:p-8 transition-all duration-300 hover:shadow-lg hover:shadow-accent/10">
+                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 bg-accent/10 rounded-lg group-hover:bg-accent/20 transition-colors">
+                          <BookOpen className="w-5 h-5 text-accent" />
+                        </div>
+                        <div>
+                          <h3 className="text-xl font-bold text-foreground">{edu.degree}</h3>
+                          <p className="text-sm text-accent font-semibold">{edu.institution}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Calendar className="w-4 h-4 text-accent/50" />
+                      <span>{edu.period}</span>
+                    </div>
+                  </div>
+
+                  <p className="text-muted-foreground mt-4 pt-4 border-t border-border/50">{edu.details}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

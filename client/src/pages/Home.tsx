@@ -1,25 +1,45 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Skills from "@/components/Skills";
+import Experience from "@/components/Experience";
+import Services from "@/components/Services";
+import Certifications from "@/components/Certifications";
+import Education from "@/components/Education";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
 
 /**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
+ * Home Page - Complete Portfolio
+ * Design: Modern Minimalist with Depth
+ * Features:
+ * - Professional hero section with CTA buttons
+ * - About section with floating card design
+ * - Skills grid with category cards
+ * - Experience timeline
+ * - Services showcase
+ * - Certifications display
+ * - Education background
+ * - Contact section with social links
+ * - Responsive navigation header
+ * - Professional footer
  */
-export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
 
+export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <Header />
+      <main className="flex-1">
+        <Hero />
+        <About />
+        <Skills />
+        <Experience />
+        <Services />
+        <Certifications />
+        <Education />
+        <Contact />
       </main>
+      <Footer />
     </div>
   );
 }
