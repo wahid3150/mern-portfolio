@@ -38,14 +38,14 @@ export default function Hero() {
             {/* Main heading */}
             <div className="space-y-4">
               <h1 className="text-5xl md:text-7xl font-bold text-slate-900 leading-tight">
-                Backend Developer
+                MERN Stack Developer
                 <span className="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-emerald-500">
-                  Building Scalable APIs
+                  Building Scalable Applications
                 </span>
               </h1>
 
               <p className="text-lg text-slate-600 leading-relaxed max-w-lg">
-                Specialized in Node.js, Express, and MongoDB. I design secure, high-performance REST APIs and full-stack solutions that power real businesses. 1+ years of professional experience building production-ready systems.
+                Full-stack developer with strong backend expertise. I build complete MERN applications from database design to frontend integration. Specialized in secure APIs, scalable architectures, and production-ready solutions. 1+ years of professional experience at leading tech companies.
               </p>
             </div>
 

@@ -55,7 +55,7 @@ export default function About() {
             <span className="text-emerald-700 text-sm font-semibold">WHO I AM</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
-            Passionate Backend Developer with Focus on Quality
+            Full-Stack MERN Developer with Backend Expertise
           </h2>
           <p className="text-lg text-slate-600 max-w-3xl">
             I'm a MERN Stack Developer specializing in building secure, scalable backend systems. With 1+ years of professional experience at leading tech companies, I've developed 100+ production-ready APIs and helped teams deliver high-performance applications.
@@ -92,7 +92,7 @@ export default function About() {
             {/* Detailed description */}
             <div className="space-y-4 text-slate-600 leading-relaxed">
               <p>
-                My journey in backend development has been focused on solving real-world problems through clean, efficient code. At BitCoderLabs, I developed and maintained 100+ RESTful APIs, implemented complex authentication systems, and optimized database queries that reduced response times by 30%.
+                My journey as a MERN Stack Developer has been focused on building complete web applications from database to user interface. At BitCoderLabs, I developed and maintained 100+ RESTful APIs, implemented complex authentication systems, integrated with React frontends, and optimized database queries that reduced response times by 30%.
               </p>
 
               <p>
